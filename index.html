@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e50916">
+  <meta name="description" content="Discover Hotel Maruthi, a pure vegetarian South Indian food hotel serving tiffins and meals.">
+  <title>Hotel Maruthi | Pure Vegetarian South Indian Food</title>
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e50916;
+      --red-dark: #a9000b;
+      --red-deep: #760008;
+      --ink: #251b18;
+      --muted: #71645e;
+      --cream: #fff9f3;
+      --paper: #fffdfb;
+      --line: rgba(165, 0, 12, .16);
+      --shadow: 0 22px 60px rgba(71, 17, 12, .12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); }
+    body.locked { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    img { max-width: 100%; display: block; }
+    .kolam-rule {
+      height: 18px;
+      background-color: var(--red);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18' viewBox='0 0 40 18'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.2'%3E%3Cpath d='M0 9 Q10 -3 20 9 Q30 21 40 9 M0 9 Q10 21 20 9 Q30 -3 40 9 M10 3 Q20 9 10 15 M30 3 Q20 9 30 15'/%3E%3Ccircle cx='20' cy='9' r='2'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--red); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 800; }
+    .eyebrow:before { content: ''; width: 27px; height: 2px; background: currentColor; }
+    .section-head { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+    .section-head h2 { margin: 14px 0 12px; font: 700 clamp(2rem, 4vw, 3.5rem)/1.08 var(--serif); letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin: 0 auto; max-width: 620px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 15px 23px; border: 1px solid var(--red); background: var(--red); color: white; border-radius: 4px; font-weight: 800; letter-spacing: .035em; text-transform: uppercase; font-size: .78rem; transition: transform .25s ease, box-shadow .25s ease, background .25s ease; box-shadow: 0 10px 24px rgba(229,9,22,.2); cursor: pointer; }
+    .btn:hover { transform: translateY(-3px); background: var(--red-dark); box-shadow: 0 16px 30px rgba(229,9,22,.25); }
+    .btn.light { background: white; color: var(--red-dark); border-color: white; }
+    .btn.outline { color: var(--red); background: transparent; box-shadow: none; }
+    .btn.outline:hover { color: white; background: var(--red); }
+    .btn .arrow { font-size: 1.1rem; transition: transform .2s ease; }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* CINEMATIC INTRO — layered, animated, and responsive */
+    #intro { position:fixed; z-index:1000; inset:0; overflow:hidden; isolation:isolate; background:#160806; opacity:1; visibility:visible; transition:opacity .9s ease,visibility .9s ease; }
+    #intro.hide { opacity:0; visibility:hidden; pointer-events:none; }
+    .intro-bg { position:absolute; inset:-1.5%; width:103%; height:103%; object-fit:cover; filter:blur(2.5px) brightness(.72) saturate(1.08); transform:scale(1.025); }
+    .intro-bg.mobile { display:none; }
+    .intro-vignette { position:absolute; inset:0; z-index:1; background:radial-gradient(ellipse at 50% 48%,rgba(255,194,116,.08) 0%,rgba(20,4,3,.08) 42%,rgba(12,3,3,.52) 100%),linear-gradient(180deg,rgba(9,3,2,.08),rgba(9,3,2,.18)); }
+    #rainCanvas { position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none; opacity:.62; }
+    .made-by { position:absolute; top:23px; left:27px; z-index:8; display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:0; margin:0; border:0; border-radius:0; background:transparent; box-shadow:none; backdrop-filter:none; }
+    .made-by span { color:#fff; display:block; font-size:.9rem; font-weight:700; letter-spacing:.025em; margin:0 0 2px 1px; text-shadow:0 2px 9px #000; }
+    .made-by img { display:block; width:132px; height:44px; object-fit:contain; object-position:left center; filter:drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
+    .intro-plaque-stage { position:absolute; inset:0; z-index:4; display:grid; place-items:center; padding:7vh 4vw; pointer-events:none; }
+    .intro-plaque { position:relative; width:min(820px,72vw); height:min(540px,74vh); min-height:370px; display:grid; place-items:center; transform:translateY(-125vh) scale(.88); filter:drop-shadow(0 25px 36px rgba(20,0,0,.55)); animation:plaqueDrop 1.22s cubic-bezier(.19,1,.22,1) .23s forwards; }
+    .plaque-shape { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+    .plaque-shape .plaque-fill { fill:#c9000d; }
+    .plaque-shape .plaque-texture { fill:url(#kolamFill); opacity:.22; }
+    .plaque-shape .plaque-outline { fill:none; stroke:#fff6e8; stroke-width:4; }
+    .plaque-shape .plaque-inner { fill:none; stroke:rgba(255,244,223,.55); stroke-width:1.5; }
+    .plaque-content { width:74%; max-width:620px; max-height:84%; position:relative; z-index:2; text-align:center; color:#fffaf1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 0 10px; }
+    .plaque-steam,.plaque-hotel,.plaque-name,.plaque-divider,.plaque-tagline,.plaque-welcome { opacity:0; transform:translateY(12px); }
+    .plaque-steam { font-size:clamp(1.9rem,3.8vw,3rem); line-height:1; color:#fff4e0; animation:plaqueTextIn .65s ease 1.52s forwards; }
+    .plaque-hotel { margin-top:2px; font:700 clamp(.95rem,1.7vw,1.4rem) var(--serif); letter-spacing:.38em; animation:plaqueTextIn .65s ease 1.72s forwards; }
+    .plaque-name { margin:0; font:800 clamp(2.55rem,5.3vw,4.7rem)/1 var(--serif); letter-spacing:.015em; text-shadow:0 3px 1px rgba(74,0,0,.22); animation:plaqueTextIn .7s ease 1.9s forwards; }
+    .plaque-divider { width:68%; height:2px; margin:8px 0 10px; background:linear-gradient(90deg,transparent,#fff2da 22%,#fff2da 78%,transparent); position:relative; animation:plaqueTextIn .6s ease 2.08s forwards; }
+    .plaque-divider:after { content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:7px; height:7px; border-radius:50%; background:#fff4df; }
+    .plaque-tagline { margin:0; font:italic 500 clamp(.85rem,1.55vw,1.25rem) var(--serif); text-shadow:0 2px 5px #700008; animation:plaqueTextIn .65s ease 2.25s forwards; }
+    .plaque-welcome { margin:10px 0 14px; font:500 clamp(.9rem,1.7vw,1.3rem) var(--serif); letter-spacing:.16em; animation:plaqueTextIn .65s ease 2.48s forwards; }
+    .intro-cta { pointer-events:auto; display:inline-flex; align-items:center; justify-content:center; gap:15px; border:2px solid #fff9ec; outline:1px solid #d21a1b; outline-offset:3px; border-radius:40px; padding:12px 22px; width:min(360px,92%); max-width:100%; background:linear-gradient(180deg,#fffdf7,#f8e6d0); color:#a30912; font:800 clamp(.72rem,1.2vw,.9rem) var(--sans); letter-spacing:.035em; text-decoration:none; box-shadow:0 10px 28px rgba(0,0,0,.28),0 0 22px rgba(255,255,255,.13); opacity:0; transform:scale(.58) translateY(14px); animation:ctaPop .62s cubic-bezier(.18,1.6,.35,1) 3.05s forwards; cursor:pointer; }
+    .intro-cta .cta-arrow { display:inline-block; font-size:1.5em; line-height:1; transition:transform .22s; }
+    .intro-cta:hover .cta-arrow { transform:translateX(6px); }
+    .intro-credit-line { position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:5; color:rgba(255,245,226,.78); text-shadow:0 2px 5px #000; font:600 .62rem var(--sans); letter-spacing:.19em; text-transform:uppercase; white-space:nowrap; }
+    @keyframes plaqueDrop { 0% { transform:translateY(-125vh) scale(.88); } 72% { transform:translateY(2.5%) scale(1.015); } 86% { transform:translateY(-1.2%) scale(.995); } 100% { transform:translateY(0) scale(1); } }
+    @keyframes plaqueTextIn { to { opacity:1; transform:translateY(0); } }
+    @keyframes ctaPop { 0% { opacity:0; transform:scale(.58) translateY(14px); } 72% { opacity:1; transform:scale(1.07) translateY(-2px); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+    @media(max-width:720px) {
+      .intro-bg.desktop { display:none; } .intro-bg.mobile { display:block; }
+      .made-by { top:15px; left:14px; }
+      .made-by span { font-size:.78rem; }
+      .made-by img { width:112px; height:38px; }
+       .intro-plaque-stage { padding:8vh 2vw 6vh; }
+      .intro-plaque { width:min(96vw,640px); height:min(540px,68svh); min-height:360px; }
+      .plaque-content { width:72%; padding:8px 0; }
+      .plaque-steam { font-size:2rem; }
+      .plaque-hotel { font-size:.88rem; }
+      .plaque-name { font-size:clamp(2.05rem,9vw,3.6rem); }
+      .plaque-divider { margin:7px 0 9px; }
+      .plaque-tagline { font-size:clamp(.76rem,3vw,1rem); line-height:1.3; }
+      .plaque-welcome { font-size:clamp(.78rem,3.1vw,1rem); letter-spacing:.06em; margin:8px 0 12px; }
+      .intro-cta { width:100%; padding:11px 10px; min-width:0; font-size:clamp(.64rem,2.7vw,.76rem); gap:7px; }
+      .intro-credit-line { bottom:13px; font-size:.52rem; letter-spacing:.12em; }
+    }
+    @media(max-width:390px) {
+       .intro-plaque { width:99vw; height:65svh; min-height:350px; }
+      .plaque-content { width:70%; }
+      .plaque-name { font-size:clamp(1.9rem,9.2vw,2.35rem); }
+      .plaque-tagline { font-size:.75rem; }
+      .plaque-welcome { font-size:.76rem; }
+      .intro-cta { width:100%; min-width:0; font-size:.65rem; padding:10px 8px; }
+    }
+    @media (max-height: 700px) and (min-width: 721px) {
+      .intro-plaque { height:min(500px,72vh); min-height:340px; }
+      .plaque-content { width:72%; padding:5px 0; }
+      .plaque-steam { font-size:2.1rem; }
+      .plaque-name { font-size:clamp(2.5rem,5vw,4.2rem); }
+      .plaque-welcome { margin:7px 0 10px; }
+      .intro-cta { padding:10px 20px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .intro-plaque { animation-duration:.01ms; animation-delay:0s; transform:none; }
+      .plaque-steam,.plaque-hotel,.plaque-name,.plaque-divider,.plaque-tagline,.plaque-welcome,.intro-cta { animation-duration:.01ms; animation-delay:0s; opacity:1; transform:none; }
+    }
+
+    /* Header */
+    .topbar { background: var(--red); color: white; text-align: center; padding: 8px 16px; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; }
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(169,0,11,.98); border-bottom: 3px solid #e5b96f; color:#fff; backdrop-filter: blur(16px); }
+    .nav-wrap { width: min(1220px, calc(100% - 48px)); min-height: 84px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; flex-shrink: 0; }
+    .brand-name { display: block; font: 700 1.2rem/1.1 var(--serif); letter-spacing: .09em; color: #fff; }
+    .nav-links { display: flex; gap: clamp(16px, 2.2vw, 32px); align-items: center; }
+    .nav-links a { color: #fff8f1; font-size: .76rem; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: #ffe1a7; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-actions .btn { padding: 12px 16px; font-size: .68rem; }
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 4px; background: transparent; color: white; font-size: 1.35rem; cursor: pointer; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 70px 0 78px; background: linear-gradient(120deg, #fffaf5 0%, #fff 56%, #fff0e9 100%); }
+    .hero-wrap { position: relative; width: min(1220px, calc(100% - 48px)); margin: auto; display: grid; grid-template-columns: .92fr 1.08fr; gap: 60px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .pure-veg-pill { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; background: #fff0ed; border: 1px solid rgba(229,9,22,.18); border-radius: 50px; color: var(--red-dark); font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .pure-veg-pill i { width: 9px; height: 9px; display: inline-block; border: 1.5px solid #16843b; position: relative; border-radius: 2px; }
+    .pure-veg-pill i:after { content: ''; width: 4px; height: 4px; background: #16843b; border-radius: 50%; position: absolute; top: 1px; left: 1px; }
+    .hero h1 { margin: 24px 0 18px; max-width: 620px; font: 700 clamp(3rem, 5.7vw, 5.25rem)/.99 var(--serif); letter-spacing: -.05em; }
+    .hero h1 em { font-style: normal; color: var(--red); }
+    .hero-copy p { max-width: 490px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 30px; color: #7d6c64; font-size: .75rem; }
+    .hero-note b { color: var(--red); font-size: .85rem; }
+    .hero-visual { position: relative; min-height: 500px; }
+    .hero-photo-main { position: absolute; inset: 0 7% 7% 8%; width: 85%; height: 86%; object-fit: cover; border-radius: 48% 48% 8px 8px; box-shadow: var(--shadow); }
+    .hero-photo-small { position: absolute; right: 0; bottom: 0; width: 34%; height: 43%; object-fit: cover; border: 8px solid var(--paper); border-radius: 6px; box-shadow: var(--shadow); }
+    .hero-stamp { position: absolute; left: 0; bottom: 12%; width: 125px; height: 125px; border-radius: 50%; display: grid; place-items: center; text-align: center; background: var(--red); color: white; border: 5px double rgba(255,255,255,.8); box-shadow: 0 10px 28px rgba(229,9,22,.2); transform: rotate(-10deg); font: 600 .78rem/1.25 var(--serif); }
+    .hero-stamp { letter-spacing:.02em; }
+
+    /* Sections */
+    section.content-section { padding: 92px 0; }
+    .container { width: min(1220px, calc(100% - 48px)); margin: auto; }
+    .feature-band { position: relative; overflow: hidden; background: var(--red); color: white; }
+    .feature-wrap { position: relative; z-index: 1; width: min(1220px, calc(100% - 48px)); margin: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 65px; }
+    .feature-wrap img { width: 100%; height: 460px; object-fit: cover; border-radius: 4px; box-shadow: 0 24px 60px rgba(70,0,0,.24); }
+    .feature-copy .eyebrow { color: #ffe3df; }
+    .feature-copy h2 { margin: 18px 0; font: 700 clamp(2.5rem, 4vw, 4.1rem)/1.08 var(--serif); }
+    .feature-copy p { max-width: 480px; color: rgba(255,255,255,.82); line-height: 1.9; }
+    .feature-copy .btn { margin-top: 22px; }
+
+    .about { background: var(--cream); }
+    .about-wrap { display: grid; grid-template-columns: .96fr 1.04fr; gap: 65px; align-items: center; }
+    .about-visual { position: relative; padding: 0 28px 28px 0; }
+    .about-visual:after { content: ''; position: absolute; z-index: 0; right: 0; bottom: 0; width: 72%; height: 72%; border: 2px solid var(--red); border-radius: 4px; }
+    .about-visual img { position: relative; z-index: 1; width: 100%; height: 440px; object-fit: cover; border-radius: 4px; box-shadow: var(--shadow); }
+    .about-copy h2 { margin: 15px 0; font: 700 clamp(2.4rem, 4vw, 3.8rem)/1.08 var(--serif); }
+    .about-copy p { color: var(--muted); line-height: 1.9; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 22px; margin: 25px 0 28px; }
+    .about-point { display: flex; align-items: center; gap: 10px; color: #513d35; font-size: .84rem; font-weight: 700; }
+    .about-point span { display:inline-block; width:7px; height:7px; flex:0 0 7px; border-radius:50%; background:var(--red); font-size:0; }
+
+    .products { background: #fff; }
+    .product-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .product-card { min-height: 340px; position: relative; overflow: hidden; border-radius: 5px; background: #2b1a16; color: white; }
+    .product-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .78; transition: transform .6s; }
+    .product-card:hover img { transform: scale(1.06); }
+    .product-card:after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(27,10,8,.82), rgba(27,10,8,.05)); }
+    .product-text { position: absolute; z-index: 1; left: 30px; bottom: 28px; max-width: 330px; }
+    .product-text small { text-transform: uppercase; letter-spacing: .18em; font-weight: 800; font-size: .65rem; color: #ffd9d5; }
+    .product-text h3 { margin: 9px 0; font: 700 2rem var(--serif); }
+    .product-text p { color: rgba(255,255,255,.83); font-size: .84rem; line-height: 1.65; }
+    .product-text .text-link { color: #fff; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 5px; }
+
+    .gallery-grid a:hover:after { opacity: 1; }
+
+
+
+    .faq-list details p { max-width: 780px; margin: -2px 0 19px; color: var(--muted); font-size: .84rem; line-height: 1.8; }
+
+    .visit { background: var(--cream); }
+    .visit-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 35px; align-items: stretch; }
+    .visit-copy { padding: 28px 0; }
+    .visit-copy h2 { margin: 15px 0; font: 700 clamp(2.3rem, 4vw, 3.5rem)/1.1 var(--serif); }
+    .visit-copy p { color: var(--muted); line-height: 1.8; }
+    .contact-list { display: grid; gap: 15px; margin: 25px 0; }
+    .contact-item { display: flex; align-items: flex-start; gap: 13px; color: #59443b; font-size: .86rem; }
+    .contact-item b { display: block; margin-bottom: 3px; color: var(--red-dark); }
+    .contact-icon { width: 38px; height: 38px; display: grid; flex-shrink: 0; place-items: center; color: var(--red); background: white; border: 1px solid var(--line); border-radius: 50%; }
+    .map-placeholder { min-height: 390px; position: relative; overflow: hidden; border-radius: 5px; border: 1px solid #ead9ce; background: #f6eee7; padding: 0; }
+    .map-photo-link { position: absolute; inset: 0; display: block; overflow: hidden; }
+    .map-photo-link img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s ease; }
+    .map-photo-link:hover img { transform: scale(1.035); }
+    .map-open-label { position: absolute; right: 18px; bottom: 18px; padding: 12px 17px; border-radius: 3px; background: var(--red); color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .06em; box-shadow: 0 8px 22px rgba(80,20,15,.2); }
+    .map-photo-link:focus-visible { outline: 3px solid var(--red); outline-offset: -4px; }
+
+    /* Footer */
+    .footer { color: white; background: var(--red); }
+    .footer .kolam-rule { background-color: #b9000a; }
+    .footer-main { width: min(1220px, calc(100% - 48px)); margin: auto; padding: 54px 0 38px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 35px; }
+    .footer-brand { font: 700 1.45rem var(--serif); letter-spacing: .07em; }
+    .footer p { color: rgba(255,255,255,.8); font-size: .8rem; line-height: 1.8; }
+    .footer h4 { margin: 4px 0 18px; font: 700 1.05rem var(--serif); }
+    .footer-links { display: grid; gap: 11px; }
+    .footer-links a, .footer-links button { color: rgba(255,255,255,.88); font-size: .8rem; background: none; border: 0; text-align: left; padding: 0; cursor: pointer; }
+    .footer-links a:hover, .footer-links button:hover { color: white; text-decoration: underline; }
+    .footer-bottom { width: min(1220px, calc(100% - 48px)); margin: auto; padding: 18px 0 24px; border-top: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: space-between; gap: 20px; color: rgba(255,255,255,.8); font-size: .69rem; }
+    .arom-credit { display: flex; align-items: center; gap: 9px; }
+    .arom-credit img { width: 91px; height: 33px; object-fit: contain; }
+
+    .float-wa { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 9px; padding: 14px 18px; border-radius: 50px; color: white; background: #168c4a; box-shadow: 0 12px 28px rgba(0,0,0,.18); font-size: .75rem; font-weight: 800; cursor: pointer; border: 0; transition: transform .2s; }
+    .float-wa:hover { transform: translateY(-4px); }
+    .toast { position: fixed; left: 50%; bottom: 26px; z-index: 1200; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 13px 18px; background: #2b1a16; color: white; font-size: .8rem; border-radius: 5px; box-shadow: var(--shadow); transition: .25s; width: max-content; max-width: calc(100% - 32px); text-align: center; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .nav-wrap { width: min(100% - 32px, 1220px); }
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: .69rem; }
+      .nav-actions .btn { display: none; }
+      .hero-wrap { gap: 28px; grid-template-columns: 1fr 1fr; }
+      .hero-visual { min-height: 410px; }
+      .hero-photo-main { inset: 0 3% 7% 5%; width: 92%; }
+      .hero-stamp { width: 100px; height: 100px; font-size: .67rem; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-main { grid-template-columns: 1.3fr 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      html { scroll-padding-top: 76px; }
+      .topbar { font-size: .58rem; padding: 7px 10px; }
+      .nav-wrap { min-height: 72px; width: calc(100% - 30px); }
+        .brand-name { font-size: 1.02rem; }
+        .menu-toggle { display: grid; place-items: center; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 16px 22px 22px; background: var(--red-dark); border-bottom: 1px solid rgba(255,255,255,.2); box-shadow: 0 18px 30px rgba(40,12,8,.1); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.18); color:#fff; font-size: .82rem; }
+      .hero { padding: 48px 0 55px; }
+      .hero-wrap { width: calc(100% - 34px); grid-template-columns: 1fr; gap: 30px; }
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 4.3rem); }
+      .hero-copy p { font-size: .91rem; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .btn { flex: 1; padding: 14px 12px; font-size: .67rem; }
+      .hero-visual { min-height: 390px; }
+      .hero-photo-main { inset: 0 7% 8% 4%; width: 89%; height: 87%; border-radius: 48% 48% 6px 6px; }
+      .hero-photo-small { width: 38%; height: 38%; border-width: 6px; }
+      .hero-stamp { left: -3px; bottom: 5%; width: 89px; height: 89px; font-size: .58rem; }
+      section.content-section { padding: 68px 0; }
+      .container { width: calc(100% - 34px); }
+      .section-head { margin-bottom: 30px; }
+      .section-head p { font-size: .9rem; }
+      .category-grid { gap: 12px; }
+      .category-card img { height: 165px; }
+      .category-body { padding: 20px 12px 18px; }
+      .category-body h3 { font-size: 1.15rem; }
+      .category-body p { font-size: .72rem; min-height: 60px; }
+      .text-link { font-size: .63rem; }
+      .feature-wrap { width: calc(100% - 34px); grid-template-columns: 1fr; gap: 30px; }
+      .feature-wrap img { height: 330px; order: 2; }
+      .feature-copy h2 { font-size: 2.65rem; }
+      .about-wrap { grid-template-columns: 1fr; gap: 36px; }
+      .about-visual img { height: 330px; }
+      .about-copy h2 { font-size: 2.6rem; }
+      .about-points { gap: 13px; }
+      .about-point { font-size: .75rem; }
+      .product-wrap { grid-template-columns: 1fr; gap: 14px; }
+      .product-card { min-height: 280px; }
+      .product-text { left: 20px; bottom: 21px; }
+      .product-text h3 { font-size: 1.75rem; }
+      .visit-wrap { grid-template-columns: 1fr; gap: 20px; }
+      .visit-copy { padding: 0; }
+      .map-placeholder { min-height: 300px; }
+      .footer-main { width: calc(100% - 34px); grid-template-columns: 1fr 1fr; gap: 28px 18px; padding: 42px 0 30px; }
+      .footer-main > div:first-child { grid-column: span 2; }
+      .footer-bottom { width: calc(100% - 34px); align-items: flex-start; flex-direction: column; font-size: .66rem; }
+      .float-wa { right: 13px; bottom: 13px; padding: 12px 15px; font-size: .69rem; }
+    }
+    @media (max-width: 380px) {
+      .category-grid { grid-template-columns: 1fr 1fr; }
+      .category-card img { height: 140px; }
+      .hero-actions { flex-direction: column; }
+      .about-points { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="locked">
+  <section id="intro" aria-label="Welcome to Hotel Maruthi">
+    <img class="intro-bg desktop" src="assets/intro-bg-desktop.jpg" alt="Softly blurred South Indian courtyard">
+    <img class="intro-bg mobile" src="assets/intro-bg-mobile.jpg" alt="Softly blurred South Indian courtyard">
+    <div class="intro-vignette"></div>
+    <canvas id="rainCanvas" aria-hidden="true"></canvas>
+    <div class="made-by" aria-label="Made by AROM DIGITALS">
+      <span>Made by</span><img src="assets/arom-logo.png" alt="AROM DIGITALS">
+    </div>
+    <div class="intro-plaque-stage">
+      <div class="intro-plaque" aria-label="Hotel Maruthi welcome plaque">
+        <svg class="plaque-shape" viewBox="0 0 920 560" role="presentation" aria-hidden="true">
+          <defs>
+            <pattern id="kolamFill" width="42" height="34" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="#fff0d9" stroke-width="1.5"><path d="M0 17 Q10 1 21 17 Q32 33 42 17 M0 17 Q10 33 21 17 Q32 1 42 17"/><circle cx="21" cy="17" r="3"/></g>
+            </pattern>
+            <filter id="plaqueGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path class="plaque-fill" d="M460 13 C420 61 361 72 304 72 C257 72 222 98 207 143 C158 139 125 165 126 211 C76 216 47 248 51 291 C55 332 85 356 126 364 C117 411 151 444 205 443 C220 488 257 510 306 506 L614 506 C663 510 700 488 715 443 C769 444 803 411 794 364 C835 356 865 332 869 291 C873 248 844 216 794 211 C795 165 762 139 713 143 C698 98 663 72 616 72 C559 72 500 61 460 13 Z"/>
+          <path class="plaque-texture" d="M460 13 C420 61 361 72 304 72 C257 72 222 98 207 143 C158 139 125 165 126 211 C76 216 47 248 51 291 C55 332 85 356 126 364 C117 411 151 444 205 443 C220 488 257 510 306 506 L614 506 C663 510 700 488 715 443 C769 444 803 411 794 364 C835 356 865 332 869 291 C873 248 844 216 794 211 C795 165 762 139 713 143 C698 98 663 72 616 72 C559 72 500 61 460 13 Z"/>
+          <path class="plaque-outline" d="M460 13 C420 61 361 72 304 72 C257 72 222 98 207 143 C158 139 125 165 126 211 C76 216 47 248 51 291 C55 332 85 356 126 364 C117 411 151 444 205 443 C220 488 257 510 306 506 L614 506 C663 510 700 488 715 443 C769 444 803 411 794 364 C835 356 865 332 869 291 C873 248 844 216 794 211 C795 165 762 139 713 143 C698 98 663 72 616 72 C559 72 500 61 460 13 Z"/>
+          <path class="plaque-inner" d="M460 31 C417 75 359 88 310 88 C268 88 239 111 224 157 C177 153 145 180 145 223 C98 229 69 256 72 291 C76 322 101 342 145 350 C137 394 168 426 219 425 C234 466 266 488 310 488 L610 488 C654 488 686 466 701 425 C752 426 783 394 775 350 C819 342 844 322 848 291 C851 256 822 229 775 223 C775 180 743 153 696 157 C681 111 652 88 610 88 C561 88 503 75 460 31 Z"/>
+        </svg>
+        <div class="plaque-content">
+          <div class="plaque-steam">♨</div>
+          <div class="plaque-hotel">HOTEL</div>
+          <h1 class="plaque-name">MARUTHI</h1>
+          <div class="plaque-divider"></div>
+          <p class="plaque-tagline">Authentic South Indian Vegetarian Food</p>
+          <p class="plaque-welcome">Welcome to Hotel Maruthi</p>
+          <button class="intro-cta" id="enterSite" type="button">EXPLORE HOTEL MARUTHI <span class="cta-arrow">➜</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="intro-credit-line">A welcoming taste of tradition</div>
+  </section>
+
+  <div id="site" hidden>
+    <div class="topbar">Pure Vegetarian · Tiffins · Meals · South Indian Food</div>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="#home" aria-label="Hotel Maruthi home">
+          <span class="brand-name">HOTEL MARUTHI</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#about">About Us</a>
+          <a href="#visit">Contact</a>
+        </nav>
+        <div class="nav-actions"><button class="btn" data-whatsapp="General enquiry">WhatsApp us <span class="arrow">↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-wrap">
+          <div class="hero-copy reveal">
+            <span class="pure-veg-pill"><i></i> Pure vegetarian</span>
+            <h1>A taste of <em>tradition,</em> served with care.</h1>
+            <p>Discover authentic South Indian tiffins and wholesome vegetarian meals at Hotel Maruthi.</p>
+            <div class="hero-actions"><button class="btn" data-social="maps">Get directions <span class="arrow">→</span></button><button class="btn outline" data-whatsapp="Hi Hotel Maruthi! I would like to know more about the hotel.">Contact us</button></div>
+            <div class="hero-note"><b aria-hidden="true">•</b> Traditional South Indian vegetarian food</div>
+          </div>
+          <div class="hero-visual reveal">
+            <img class="hero-photo-main" src="https://images.pexels.com/photos/14831540/pexels-photo-14831540.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="South Indian idli, vada and chutney on a banana leaf" loading="eager">
+            <img class="hero-photo-small" src="https://images.pexels.com/photos/7812134/pexels-photo-7812134.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Traditional Indian pickle in a ceramic jar" loading="lazy">
+            <div class="hero-stamp"><div>PURE VEG<br>TRADITION</div></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="kolam-rule"></div>
+      <section class="content-section feature-band">
+        <div class="feature-wrap">
+          <div class="feature-copy reveal"><span class="eyebrow">A familiar favourite</span><h2>Food that brings tradition to the table.</h2><p>Discover the comforting flavours of South Indian vegetarian food at Hotel Maruthi. Visit us and connect with the team for hotel details.</p><button class="btn light" data-social="maps">Get directions <span class="arrow">→</span></button></div>
+          <img class="reveal" src="https://images.pexels.com/photos/9266190/pexels-photo-9266190.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A traditional South Indian banana-leaf meal" loading="lazy">
+        </div>
+      </section>
+
+      <section class="content-section about" id="about">
+        <div class="container about-wrap">
+          <div class="about-visual reveal"><img src="https://images.pexels.com/photos/32229637/pexels-photo-32229637.png?auto=compress&cs=tinysrgb&w=1200" alt="Masala dosa served on a banana leaf" loading="lazy"></div>
+          <div class="about-copy reveal"><span class="eyebrow">A little about us</span><h2>Welcome to Hotel Maruthi.</h2><p>Hotel Maruthi brings together the familiar flavours of pure vegetarian South Indian tiffins and meals. Visit us and connect with the team for hotel details.</p><div class="about-points"><div class="about-point"><span aria-hidden="true"></span> Pure vegetarian</div><div class="about-point"><span aria-hidden="true"></span> Tiffins &amp; meals</div><div class="about-point"><span aria-hidden="true"></span> South Indian flavours</div><div class="about-point"><span aria-hidden="true"></span> Warm hospitality</div></div><button class="btn" data-whatsapp="Hi! I would like to know more about Hotel Maruthi.">Know more <span class="arrow">→</span></button></div>
+        </div>
+      </section>
+<div class="kolam-rule"></div>
+      <section class="content-section visit" id="visit">
+        <div class="container visit-wrap">
+          <div class="visit-copy reveal"><span class="eyebrow">Come say hello</span><h2>Find Hotel Maruthi.</h2><p>Need the latest menu, prices or product details? Contact the hotel directly.</p><div class="contact-list"><div class="contact-item"><span class="contact-icon">⌖</span><div><b>Location</b>Google Maps location will be connected here.</div></div><div class="contact-item"><span class="contact-icon">☎</span><div><b>Phone & WhatsApp</b><a href="tel:+919866665571">+91 98666 65571</a></div></div><div class="contact-item"><span class="contact-icon">◷</span><div><b>Opening hours</b>Timings will be confirmed by the owners.</div></div></div><div class="hero-actions"><button class="btn" data-whatsapp="Hi Hotel Maruthi! Please share your location and contact details.">WhatsApp us</button><button class="btn outline" data-social="maps">Get directions</button></div></div>
+          <div class="map-placeholder reveal"><a class="map-photo-link" href="https://maps.app.goo.gl/YSBGtbaGSJAQaQz87" target="_blank" rel="noopener noreferrer" aria-label="Open Hotel Maruthi in Google Maps"><img src="assets/hotel-maruthi-location.webp" alt="Satellite map image showing the Hotel Maruthi location" loading="lazy"><span class="map-open-label">OPEN IN GOOGLE MAPS ↗</span></a></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="kolam-rule"></div>
+      <div class="footer-main">
+        <div><div class="footer-brand">HOTEL MARUTHI</div><p>Authentic South Indian vegetarian food.<br>Tiffins · Meals · Pure Vegetarian</p><p>Made with a traditional touch and a warm welcome.</p></div>
+        <div><h4>Explore</h4><div class="footer-links"><a href="#home">Home</a><a href="#about">About us</a><a href="#visit">Find us</a></div></div>
+        <div><h4>Get in touch</h4><div class="footer-links"><button data-whatsapp="Hi Hotel Maruthi! I would like to make an enquiry.">WhatsApp</button><button data-social="call">Call Hotel Maruthi</button><a href="#visit">Location & timings</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Hotel Maruthi. All rights reserved.</span><span class="arom-credit"><span>Made by</span><img src="assets/arom-logo.png" alt="AROM DIGITALS"></span></div>
+    </footer>
+    <button class="float-wa" data-whatsapp="Hi Hotel Maruthi! I would like to know more."><span>☏</span> WhatsApp</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // OWNER DETAILS: Add the real details here before the public launch.
+    const HOTEL = {
+      whatsappNumber: "919866665571", // Country code + number, digits only
+      phoneNumber: "+919866665571",
+      mapsUrl: "https://maps.app.goo.gl/YSBGtbaGSJAQaQz87",
+      instagramUrl: "",
+      youtubeUrl: "",
+      facebookUrl: "",
+      googleReviewUrl: ""
+    };
+
+    const intro = document.getElementById('intro');
+    const site = document.getElementById('site');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+    function enterHome() {
+      intro.classList.add('hide');
+      site.hidden = false;
+      document.body.classList.remove('locked');
+      sessionStorage.setItem('hotelMaruthiIntroSeen', 'yes');
+      setTimeout(() => { intro.style.display = 'none'; }, 950);
+    }
+    document.getElementById('enterSite').addEventListener('click', enterHome);
+
+    // Fine, low-density moving rain streaks (Canvas animation, not static raindrop artwork).
+    (() => {
+      const canvas = document.getElementById('rainCanvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let width = 0, height = 0, drops = [], raf = 0;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function resizeRain() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.7);
+        width = window.innerWidth; height = window.innerHeight;
+        canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.max(24, Math.min(62, Math.round(width / 24)));
+        drops = Array.from({ length: count }, () => ({
+          x: Math.random() * width, y: Math.random() * height,
+          length: 7 + Math.random() * 12, speed: 2.0 + Math.random() * 2.1,
+          drift: .45 + Math.random() * .6, alpha: .10 + Math.random() * .13
+        }));
+      }
+      function rainFrame() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.lineWidth = .75;
+        for (const drop of drops) {
+          ctx.strokeStyle = `rgba(235,242,255,${drop.alpha})`;
+          ctx.beginPath(); ctx.moveTo(drop.x, drop.y); ctx.lineTo(drop.x - drop.drift * 2.2, drop.y + drop.length); ctx.stroke();
+          drop.x -= drop.drift; drop.y += drop.speed;
+          if (drop.y > height + 20 || drop.x < -20) { drop.y = -20 - Math.random() * 80; drop.x = Math.random() * (width + 20); }
+        }
+        if (!reduceMotion) raf = requestAnimationFrame(rainFrame);
+      }
+      resizeRain();
+      if (!reduceMotion) rainFrame();
+      window.addEventListener('resize', resizeRain, { passive: true });
+    })();
+    // The intro sequence runs automatically; there is intentionally no Skip Intro control.
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-whatsapp]').forEach(button => {
+      button.addEventListener('click', () => {
+        if (!HOTEL.whatsappNumber) {
+          showToast('WhatsApp number will be connected when Hotel Maruthi shares it.');
+          return;
+        }
+        const message = button.getAttribute('data-whatsapp') || 'Hi Hotel Maruthi!';
+        const url = `https://wa.me/${HOTEL.whatsappNumber}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    });
+    document.querySelectorAll('[data-social]').forEach(button => {
+      button.addEventListener('click', () => {
+        const key = button.getAttribute('data-social');
+        const map = { instagram: HOTEL.instagramUrl, youtube: HOTEL.youtubeUrl, facebook: HOTEL.facebookUrl, maps: HOTEL.mapsUrl, call: HOTEL.phoneNumber ? `tel:${HOTEL.phoneNumber}` : '', google: HOTEL.googleReviewUrl };
+        if (map[key]) window.open(map[key], '_blank', 'noopener,noreferrer');
+        else showToast('This link will be connected when the owner shares the official details.');
+      });
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); menuToggle.textContent = '☰';
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  </script>
+</body>
+</html>
